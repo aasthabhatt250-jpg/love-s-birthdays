@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 18th Birthday Ayaan! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0d1b2a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Envelope Container */
+    .envelope-wrapper {
+      position: relative;
+      width: 350px;
+      height: 240px;
+      background-color: #1b263b;
+      border-radius: 8px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    /* Envelope Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 175px solid transparent;
+      border-right: 175px solid transparent;
+      border-top: 130px solid #2b3a55;
+      transform-origin: top;
+      transition: transform 0.6s ease-in-out;
+      z-index: 3;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 55px;
+      height: 55px;
+      background: radial-gradient(circle, #e63946, #900c3f);
+      border-radius: 50%;
+      border: 3px solid #ffb703;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 22px;
+      z-index: 4;
+      transition: transform 0.3s;
+    }
+    .envelope-wrapper:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Card Inside */
+    .letter {
+      position: absolute;
+      bottom: 10px;
+      left: 15px;
+      width: 320px;
+      height: 210px;
+      background: #fdfbf7;
+      border-radius: 6px;
+      padding: 18px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+      border: 2px dashed #90e0ef;
+      z-index: 2;
+      transition: all 0.8s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Envelope Front Pocket */
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 175px solid #14213d;
+      border-right: 175px solid #14213d;
+      border-bottom: 130px solid #1d3557;
+      border-radius: 0 0 8px 8px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Open Animations */
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-wrapper.open .wax-seal {
+      display: none;
+    }
+    .envelope-wrapper.open .letter {
+      transform: translateY(-140px) scale(1.05);
+      height: 390px;
+      z-index: 5;
+    }
+
+    /* Slide Controls */
+    .slide {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+    .slide.active {
+      display: flex;
+    }
+
+    .slide h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 30px;
+      color: #1d3557;
+    }
+
+    .slide-body {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+      text-align: left;
+      overflow-y: auto;
+      max-height: 270px;
+      padding-right: 4px;
+    }
+
+    .nav-btn {
+      margin-top: 8px;
+      padding: 6px 18px;
+      background-color: #1d3557;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover {
+      background-color: #457b9d;
+    }
+
+    .options {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    .options label {
+      font-size: 13px;
+      color: #1d3557;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope-wrapper" id="envelope">
+    <div class="envelope-flap"></div>
+    <div class="wax-seal">❤️</div>
+    
+    <div class="letter" id="letter">
+      
+      <!-- Slide 1: Cover -->
+      <div class="slide active">
+        <h2>Happy Birthday Ayaan!</h2>
+        <div class="slide-body" style="text-align: center;">
+          <p style="font-size: 16px; font-weight: 600; color: #457b9d;">Finally 18! 🎂✨</p>
+          <p style="margin-top: 15px;">Tap the button below to read your birthday card ❤️</p>
+        </div>
+        <button class="nav-btn" onclick="nextSlide(event)">Open Letter 💌</button>
+      </div>
+
+      <!-- Slide 2: Your Letter -->
+      <div class="slide">
+        <h2>Dear Ayaan,</h2>
+        <div class="slide-body">
+          <p>Hey, I love you so much! Happy 18th birthday! Finally an adult! 🥳 Hamesha khush raho.</p>
+          <p style="margin-top: 8px;">It took a lot of time making this and figuring it out just to make your birthday a little bit special and make you feel happy. You deserve it too!</p>
+          <p style="margin-top: 8px;">I know I'm not (yet!) the girlfriend, but I hope for the best for your upcoming life. Enjoy it yrr! You're in college—spend it with your roommates and friends around there.</p>
+          <p style="margin-top: 8px;">And yeah, budhe hote ja rahe hoooo! 😂</p>
+          <p style="margin-top: 8px;">I'll always love you. Even if you're not mine, I will still pray for your best and your happiness forever. Once again, happiest birthday Ayaan! Ilysm ❤️</p>
+        </div>
+        <button class="nav-btn" onclick="nextSlide(event)">Next 🎈</button>
+      </div>
+
+      <!-- Slide 3: Wish -->
+      <div class="slide">
+        <h2>Make a Wish!</h2>
+        <div class="slide-body" style="text-align: center;">
+          <p>Close your eyes and blow out the candle 🕯️</p>
+          <div style="font-size: 45px; margin: 15px 0;">🎂✨</div>
+          <p>Hope all your dreams come true this year!</p>
+        </div>
+        <button class="nav-btn" onclick="nextSlide(event)">Next 📅</button>
+      </div>
+
+      <!-- Slide 4: Date Question -->
+      <div class="slide">
+        <h2>Birthday Special</h2>
+        <div class="slide-body" style="text-align: center;">
+          <p style="font-size: 15px; font-weight: 600;">Will you be my date today? 💖</p>
+          <div class="options">
+            <label><input type="checkbox" name="date"> Yes! 💕</label>
+            <label><input type="checkbox" name="date"> Definitely Yes! 🥰</label>
+          </div>
+        </div>
+        <button class="nav-btn" onclick="nextSlide(event)">Next 👔</button>
+      </div>
+
+      <!-- Slide 5: Dress Code -->
+      <div class="slide">
+        <h2>Dress Code</h2>
+        <div class="slide-body" style="text-align: center;">
+          <p>Don't forget the dress code is:</p>
+          <p style="font-size: 26px; font-weight: bold; color: #1d3557; margin: 10px 0;">BLUE 💙</p>
+          <p>See you soon! ✨</p>
+        </div>
+        <button class="nav-btn" onclick="resetCard(event)">Replay 🔄</button>
+      </div>
+
+    </div>
+
+    <div class="envelope-pocket"></div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    // Open envelope on click
+    envelope.addEventListener('click', function(e) {
+      if (!envelope.classList.contains('open')) {
+        envelope.classList.add('open');
+      }
+    });
+
+    // Advance to next slide
+    function nextSlide(event) {
+      event.stopPropagation();
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+
+    // Reset card state
+    function resetCard(event) {
+      event.stopPropagation();
+      slides[currentSlide].classList.remove('active');
+      currentSlide = 0;
+      slides[currentSlide].classList.add('active');
+      envelope.classList.remove('open');
+    }
+  </script>
+</body>
+</html>
